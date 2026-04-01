@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reread Market</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand-mark" href="#" data-view-link="home">
+        <span class="brand-mark__crest">RM</span>
+        <span>
+          <strong>Reread Market</strong>
+          <small>Pre-owned books, beautifully recirculated.</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <button class="nav-link is-active" data-view-link="home">Home</button>
+        <button class="nav-link" data-view-link="browse">Browse</button>
+        <button class="nav-link" data-view-link="auth">Auth</button>
+        <button class="nav-link" data-view-link="dashboard">Dashboard</button>
+      </nav>
+      <button class="nav-pill" type="button" data-view-link="dashboard">
+        My Library
+        <span id="navBookCount">6</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="view is-active" id="view-home" data-view="home">
+        <section class="hero">
+          <div class="hero__copy">
+            <p class="eyebrow">Academic Chic Marketplace</p>
+            <h1>Give your stories a second life.</h1>
+            <p class="hero__lede">
+              Discover elegantly kept editions, rare classroom treasures, and beloved childhood classics in one refined marketplace.
+            </p>
+            <div class="hero__search">
+              <label class="search-field" for="globalSearch">
+                <span>Search the catalogue</span>
+                <input id="globalSearch" type="search" placeholder="Search by title or author" autocomplete="off">
+              </label>
+              <button class="button button--primary" type="button" data-view-link="browse">Explore Collection</button>
+            </div>
+            <div class="hero__stats">
+              <article><strong id="statListings">6</strong><span>curated listings</span></article>
+              <article><strong>24h</strong><span>average relisting time</span></article>
+              <article><strong>4.9/5</strong><span>reader satisfaction</span></article>
+            </div>
+          </div>
+
+          <aside class="hero__card">
+            <p class="hero__card-label">Curator's Pick</p>
+            <img id="featuredBookImage" src="" alt="Featured book cover">
+            <div>
+              <h2 id="featuredBookTitle"></h2>
+              <p id="featuredBookMeta"></p>
+            </div>
+            <div class="hero__card-footer">
+              <span id="featuredBookPrice"></span>
+              <span id="featuredBookCondition"></span>
+            </div>
+          </aside>
+        </section>
+
+        <section class="panel panel--soft">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Trending Now</p>
+              <h2>Readers are reaching for these editions.</h2>
+            </div>
+            <button class="button button--ghost" type="button" data-view-link="browse">Browse all categories</button>
+          </div>
+          <div class="book-grid" id="trendingGrid"></div>
+        </section>
+      </section>
+
+      <section class="view" id="view-browse" data-view="browse">
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Browse Collection</p>
+              <h2>Filter by mood, subject, or shelf appeal.</h2>
+            </div>
+          </div>
+
+          <div class="filters">
+            <label class="search-field" for="browseSearch">
+              <span>Search by title or author</span>
+              <input id="browseSearch" type="search" placeholder="Try 'Woolf' or 'Poetry'" autocomplete="off">
+            </label>
+            <label class="filter-field" for="categoryFilter">
+              <span>Category</span>
+              <select id="categoryFilter">
+                <option value="all">All Categories</option>
+                <option value="Academic">Academic</option>
+                <option value="Non-Academic">Non-Academic</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="results-meta">
+            <p id="resultsSummary">Showing 6 books</p>
+            <button class="button button--ghost" type="button" id="clearFilters">Reset filters</button>
+          </div>
+          <div class="book-grid" id="browseGrid"></div>
+        </section>
+      </section>
+
+      <section class="view" id="view-auth" data-view="auth">
+        <section class="auth-layout">
+          <article class="auth-copy panel panel--dark">
+            <p class="eyebrow">Member Access</p>
+            <h2>Join a marketplace built for thoughtful readers.</h2>
+            <p>
+              Save searches, list books from your own shelves, and keep track of every purchase in one polished dashboard.
+            </p>
+            <ul class="auth-benefits">
+              <li>Elegant single-page browsing</li>
+              <li>Fast listing with persistent local storage</li>
+              <li>Soft transitions and lightweight validation</li>
+            </ul>
+          </article>
+
+          <article class="auth-card panel">
+            <div class="auth-tabs">
+              <button class="auth-tab is-active" type="button" data-auth-mode="login">Login</button>
+              <button class="auth-tab" type="button" data-auth-mode="signup">Sign Up</button>
+            </div>
+
+            <form id="loginForm" class="auth-form is-active" novalidate>
+              <h3>Welcome back</h3>
+              <label><span>Email</span><input type="email" name="email" placeholder="reader@rereadmarket.com" required></label>
+              <label><span>Password</span><input type="password" name="password" placeholder="Minimum 6 characters" minlength="6" required></label>
+              <button class="button button--primary" type="submit">Login</button>
+            </form>
+
+            <form id="signupForm" class="auth-form" novalidate>
+              <h3>Create your account</h3>
+              <label><span>Full Name</span><input type="text" name="name" placeholder="Your name" minlength="2" required></label>
+              <label><span>Email</span><input type="email" name="email" placeholder="reader@rereadmarket.com" required></label>
+              <label><span>Password</span><input type="password" name="password" placeholder="Create a secure password" minlength="6" required></label>
+              <button class="button button--primary" type="submit">Sign Up</button>
+            </form>
+
+            <p class="form-message" id="authMessage" aria-live="polite"></p>
+          </article>
+        </section>
+      </section>
+
+      <section class="view" id="view-dashboard" data-view="dashboard">
+        <section class="dashboard-layout">
+          <article class="panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Sell a Book</p>
+                <h2>List a title from your shelf.</h2>
+              </div>
+            </div>
+
+            <form id="sellForm" class="sell-form" novalidate>
+              <label><span>Title</span><input type="text" name="title" placeholder="Book title" required></label>
+              <label><span>Author</span><input type="text" name="author" placeholder="Author name" required></label>
+              <label>
+                <span>Category</span>
+                <select name="category" required>
+                  <option value="">Choose a category</option>
+                  <option value="Academic">Academic</option>
+                  <option value="Non-Academic">Non-Academic</option>
+                </select>
+              </label>
+              <label>
+                <span>Subcategory</span>
+                <select name="subcategory" required>
+                  <option value="">Choose a subcategory</option>
+                  <option value="Engineering Books">Engineering Books</option>
+                  <option value="Guides">Guides</option>
+                  <option value="JEE Books">JEE Books</option>
+                  <option value="NEET Books">NEET Books</option>
+                  <option value="Class 10">Class 10</option>
+                  <option value="Class 11">Class 11</option>
+                  <option value="Class 12">Class 12</option>
+                  <option value="PhD Books">PhD Books</option>
+                  <option value="Medical Books">Medical Books</option>
+                  <option value="Reference Books">Reference Books</option>
+                  <option value="English Novels">English Novels</option>
+                  <option value="Fiction">Fiction</option>
+                  <option value="Non-Fiction">Non-Fiction</option>
+                  <option value="Marathi Story Books">Marathi Story Books</option>
+                </select>
+              </label>
+              <label>
+                <span>Condition</span>
+                <select name="condition" required>
+                  <option value="">Select condition</option>
+                  <option value="Like New">Like New</option>
+                  <option value="Very Good">Very Good</option>
+                  <option value="Good">Good</option>
+                  <option value="Well Loved">Well Loved</option>
+                </select>
+              </label>
+              <label><span>Price</span><input type="number" name="price" min="1" step="0.01" placeholder="18.00" required></label>
+              <label><span>Cover Image URL</span><input type="url" name="image" placeholder="https://images.unsplash.com/..."></label>
+              <button class="button button--primary" type="submit">Add to Marketplace</button>
+            </form>
+            <p class="form-message" id="sellMessage" aria-live="polite"></p>
+          </article>
+
+          <article class="panel panel--soft">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">My Purchases</p>
+                <h2>Recent additions to your reading list.</h2>
+              </div>
+            </div>
+            <div class="purchase-list" id="purchaseList"></div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <article class="footer-card">
+        <p class="eyebrow">Terms & Conditions</p>
+        <h3>Simple marketplace rules</h3>
+        <p>Books should be accurately described, fairly priced, and listed with honest condition details before they go live.</p>
+      </article>
+      <article class="footer-card">
+        <p class="eyebrow">Privacy</p>
+        <h3>Your data stays minimal</h3>
+        <p>This demo stores added listings locally in your browser and does not send personal data to any live server.</p>
+      </article>
+      <article class="footer-card">
+        <p class="eyebrow">Orders</p>
+        <h3>Track purchase activity</h3>
+        <p>Use the dashboard to review recent orders and keep your buying and selling activity in one tidy place.</p>
+      </article>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
